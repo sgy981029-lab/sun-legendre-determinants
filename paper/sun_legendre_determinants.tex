@@ -1,0 +1,556 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ls}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title[A Unified Proof of Eight Determinant Conjectures of Z.-W. Sun]
+{A Unified Proof of Eight Determinant Conjectures of Z.-W. Sun Involving Legendre Symbols}
+\author{sgy981029-lab}
+\email{sgy981029@gmail.com}
+\date{\today}
+\subjclass[2020]{Primary 11A15, 11C20; Secondary 15A15}
+\keywords{Legendre symbol, Hankel determinant, Chapman's matrix, residue theorem, rank-two perturbation, quadratic Gauss sum, class number}
+
+\begin{document}
+
+\begin{abstract}
+In his 2024 preprint \emph{Problems and results on determinants involving Legendre symbols} (arXiv:2405.03626), Z.-W. Sun proposed numerous explicit evaluation conjectures for four-variable determinants of the form
+\[
+\det\left[x + \ls{j+k+\delta}{p} + \ls{j}{p}y + \ls{k}{p}z + \ls{jk}{p}w\right]_{j,k\in I},
+\qquad \delta\in\{-1,0,1\},
+\]
+over subintervals $I$ of $\{0,1,\dots,(p+1)/2\}$. We give a unified, completely self-contained proof of eight of these conjectures---namely Conjectures~3.5(i), 3.6(i), 4.1(i)--(ii), 4.2, 4.3, 4.4, 4.5, and 4.6---for all primes $p>3$. In addition, we establish the companion $p\equiv 1\pmod 4$ evaluation for Conjecture~4.4, extend Conjecture~4.6 for $p\equiv 1\pmod 4$ to all four variables $(x,y,z,w)$, and determine Sun's conjectural positive integer $n_p$ in closed form as
+\[
+n_p = \frac{p(p-1)}{4}\,b_p - \frac{p-3}{2}\,a_p - 1.
+\]
+Our method combines an elementary six-line rank-two bordering identity with a cyclotomic Vandermonde factorization of Chapman's Hankel matrix and the residue theorem on $\mathbb{P}^1(\C)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $p>3$ be an odd prime, put $n=(p-1)/2$, and let $\chi(\cdot)=\ls{\cdot}{p}$ denote the Legendre symbol modulo $p$ with $\chi(0)=0$. Write $\epsilon=\chi(-1)=(-1)^n$ and $\chi_2=\chi(2)$. Let $\zeta=e^{2\pi i/p}$ and let $G=\sum_{t=1}^{p-1}\chi(t)\zeta^t$ be the quadratic Gauss sum, so that $G^2=\epsilon p$ and, by Gauss's determination of the sign,
+\[
+G = \begin{cases} \sqrt{p} & \text{if } p\equiv 1\pmod 4,\\ i\sqrt{p} & \text{if } p\equiv 3\pmod 4. \end{cases}
+\]
+When $p\equiv 1\pmod 4$, let $\varepsilon_p>1$ and $h(p)$ be the fundamental unit and class number of the real quadratic field $\Q(\sqrt{p})$, and write
+\[
+\varepsilon_p^{h(p)} = a_p + b_p\sqrt{p}, \qquad 2a_p,2b_p\in\Z.
+\]
+Since $p\equiv 1\pmod 4$ is prime, $N(\varepsilon_p)=-1$ and $h(p)$ is odd, whence
+\begin{equation}\label{eq:norm}
+a_p^2 - p b_p^2 = -1.
+\end{equation}
+When $p\equiv 3\pmod 4$, let $h(-p)$ be the class number of $\Q(\sqrt{-p})$ (which is odd) and put $\eta = (-1)^{(h(-p)-1)/2}$.
+
+In \cite{Chapman2004}, R.~Chapman evaluated the one-variable Hankel determinants
+\[
+C_p(x)=\left[x+\chi(j+k-1)\right]_{1\le j,k\le n},\qquad
+C_p^*(x)=\left[x+\chi(j+k-1)\right]_{1\le j,k\le n+1},
+\]
+obtaining for every prime $p>3$:
+\begin{align}
+\det C_p(x) &= \begin{cases} \chi_2 2^n (b_p - a_p x) & \text{if } p\equiv 1\pmod 4,\\ -2^n x & \text{if } p\equiv 3\pmod 4, \end{cases} \label{eq:chapman1}\\
+\det C_p^*(x) &= \begin{cases} \chi_2 2^n (p b_p x - a_p) & \text{if } p\equiv 1\pmod 4,\\ 2^n & \text{if } p\equiv 3\pmod 4. \end{cases} \label{eq:chapman2}
+\end{align}
+
+In \cite{Sun2024}, Z.-W.~Sun systematically studied four-variable determinants of the form
+\[
+\Delta_I^{(\delta)}(x,y,z,w) := \det\left[x + \chi(j+k+\delta) + \chi(j)y + \chi(k)z + \chi(jk)w\right]_{j,k\in I}
+\]
+for $\delta\in\{-1,0,1\}$ and various intervals $I$, posing Conjectures~3.5(i), 3.6(i), and 4.1--4.6. The main result of this paper is a unified resolution of all eight of these conjectures.
+
+\begin{theorem}[Conjectures 4.1--4.4 of \cite{Sun2024} and companion]\label{thm:41_44}
+Let $p>3$ be a prime and $n=(p-1)/2$. Then for every $(x,y,z,w)\in\C^4$:
+\begin{enumerate}
+\item[(a)] \textup{(Conjecture 4.1)} For $I=\{1,\dots,n\}$,
+\[
+\Delta_I^{(-1)}(x,y,z,w) = \begin{cases}
+\chi_2 2^n\big((yz-(w+1)x)a_p + (w(1-x)+(y+1)(z+1))b_p\big) & p\equiv 1\pmod 4,\\
+2^n(yz-(w+1)x) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+For $I=\{1,\dots,n+1\}$,
+\[
+\Delta_I^{(-1)}(x,y,z,w) = \begin{cases}
+\chi_2 2^n\big(p b_p((w+1)x-yz) + a_p(w(x-1)-(y+1)(z+1))\big) & p\equiv 1\pmod 4,\\
+2^n(w(1-x)+(y+1)(z+1)) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+
+\item[(b)] \textup{(Conjecture 4.2)} For $I=\{1,\dots,n-1\}$,
+\[
+\Delta_I^{(-1)}(x,y,z,w) = \begin{cases}
+\chi_2 2^{n-2}\Big(((2-\chi_2)a_p-p b_p)x + (a_p+(\chi_2-2)b_p)(w+y+z+1)\\
+\qquad\qquad\quad + ((p-1)b_p+(\chi_2-1)(a_p+b_p))(yz-wx)\Big) & p\equiv 1\pmod 4,\\
+2^{n-2}\big((\chi_2-2)x - w - y - z - 1 + (1-\chi_2)(yz-wx)\big) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+
+\item[(c)] \textup{(Conjecture 4.3)} For $I=\{0,\dots,n\}$,
+\[
+\Delta_I^{(-1)}(x,y,z,w) = \begin{cases}
+\chi_2 2^{n-1}\big((p b_p - 2a_p)(w+y+z+1) + (2b_p-a_p)px\\
+\qquad\qquad\quad + ((p-2)a_p - p b_p)(yz-wx)\big) & p\equiv 1\pmod 4,\\
+2^{n-1}\big(2w(1-x) + 2(y+1)(z+1) + p((w+1)x-yz)\big) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+
+\item[(d)] \textup{(Conjecture 4.4 and its $p\equiv 1\pmod 4$ companion)} For $I=\{0,\dots,n-1\}$,
+\begin{align*}
+\Delta_I^{(-1)}(x,y,z,w) &= 2^{n-2}\Big(\big(\tfrac{p}{2}(2-\chi_2)-4\big)x + \big(\tfrac{p}{2}-2-\chi_2\big)(w+y+z+1)\\
+&\qquad\qquad + \big(\tfrac{p}{2}(\chi_2-1)+2-\chi_2\big)(yz-wx)\Big) \qquad\text{if } p\equiv 3\pmod 4,
+\end{align*}
+while if $p\equiv 1\pmod 4$,
+\[
+\Delta_I^{(-1)}(x,y,z,w) = \chi_2 2^{n-2}\Big(c_0\big((1+y)(1+z)+w(1-x)\big) + c_1\big((w+1)x-yz\big)\Big),
+\]
+where $c_0=(\tfrac{p}{2}-2-\chi_2)a_p + (4-p+\tfrac{p}{2}\chi_2)b_p$ and $c_1=(\tfrac{p}{2}(2-\chi_2)-4)a_p + p(2+\chi_2-\tfrac{p}{2})b_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Conjectures 4.5 and 4.6 of \cite{Sun2024}, with closed-form $n_p$]\label{thm:45_46}
+Let $p>3$ be a prime and $n=(p-1)/2$.
+\begin{enumerate}
+\item[(a)] \textup{(Conjecture 4.5)} For $I=\{0,\dots,n\}$,
+\[
+\Delta_I^{(1)}(x,y,z,w) = \begin{cases}
+\chi_2 2^n\big(p b_p(x + \tfrac{p-2}{2}(yz-wx)) + a_p(w(x+\tfrac{p-2}{2})-(y+1)(z+1))\big) & p\equiv 1\pmod 4,\\
+2^n\big(w(\tfrac{p-2}{2}-x) + (y+1)(z+1)\big) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+
+\item[(b)] \textup{(Conjecture 4.6, extended to four variables)} For $I=\{1,\dots,n\}$, if $p\equiv 3\pmod 4$,
+\[
+\Delta_I^{(1)}(x,y,z,w) = 2^{n-1}\Big((1-\eta)(y+z+2(yz-wx)) + (p-3)\big(yz-wx+\tfrac{w}{2}\big) - 2x + 1\Big).
+\]
+If $p\equiv 1\pmod 4$, then
+\begin{align*}
+\Delta_I^{(1)}(x,y,z,w) &= \chi_2 2^{n-1}\Big((p b_p - 2a_p)x + (2b_p - a_p - 1)(y+z+1) + 1\\
+&\qquad\qquad + \big(\tfrac{p-1}{2}a_p - (p-2)b_p\big)w + 2(n_p + b_p - a_p)(yz-wx)\Big),
+\end{align*}
+where
+\begin{equation}\label{eq:np}
+n_p := \frac{p(p-1)}{4}\,b_p - \frac{p-3}{2}\,a_p - 1
+\end{equation}
+is a positive integer for every prime $p\equiv 1\pmod 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Conjectures 3.5(i) and 3.6(i) of \cite{Sun2024}]\label{thm:35_36}
+Let $p>3$ be a prime and $n=(p-1)/2$.
+\begin{enumerate}
+\item[(a)] \textup{(Conjecture 3.5(i))} For $I=\{1,\dots,n\}$,
+\[
+\Delta_I^{(0)}(x,y,z,w) = \begin{cases}
+\chi_2 2^n\big(a_p(w-x) + b_p + (b_p-1)(y+z) - c_p(wx-yz)\big) & p\equiv 1\pmod 4,\\
+-2^n\big(w + x + \eta(y + z + 2yz - 2wx)\big) & p\equiv 3\pmod 4,
+\end{cases}
+\]
+where $c_p=(p+1)b_p-2$.
+
+\item[(b)] \textup{(Conjecture 3.6(i))} For $I=\{1,\dots,n-1\}$,
+\[
+\Delta_I^{(0)}(x,y,z,w) = \begin{cases}
+\chi_2 2^{n-1}\big(b_p - a_p x + (a_p-2b_p)w + (b_p-1)(y+z) + d_p(yz-wx)\big) & p\equiv 1\pmod 4,\\
+2^{n-1}\big(w + x + 2(wx-yz) + \eta(y + z + 2yz - 2wx)\big) & p\equiv 3\pmod 4,
+\end{cases}
+\]
+where $d_p=(p+1)b_p-2(a_p+1)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Elementary Linear-Algebraic Reductions}\label{sec:linalg}
+
+Every four-variable determinant $\Delta_I^{(\delta)}(x,y,z,w)$ is a rank-two perturbation of the base matrix $A_I^{(\delta)}=[\chi(j+k+\delta)]_{j,k\in I}$: writing $\one=(1)_{j\in I}$, $\bv=(\chi(j))_{j\in I}$, $U=[\one,\bv]$, and $P=\begin{pmatrix}x & z\\ y & w\end{pmatrix}$, we have
+\[
+A_I^{(\delta)} + U P U^\top = \left[x + \chi(j+k+\delta) + \chi(j)y + \chi(k)z + \chi(jk)w\right]_{j,k\in I}.
+\]
+
+\begin{lemma}[Rank-Two Bordering Lemma]\label{lem:rank2}
+Let $A$ be an $N\times N$ matrix over a commutative ring, let $\one,\bv$ be column vectors of length $N$, and suppose there exists a coordinate index $r\in\{1,\dots,N\}$ such that
+\[
+A e_r = \bv,\qquad e_r^\top A = \bv^\top,\qquad \one^\top e_r = 1,\qquad \bv^\top e_r = 1.
+\]
+Write $\det(A + x\one\one^\top) = c_0 + c_1 x$ (where $c_0=\det A$ and $c_1=\one^\top\operatorname{adj}(A)\one$). Then for all $x,y,z,w$,
+\begin{equation}\label{eq:rank2}
+\det\big(A + x\one\one^\top + y\bv\one^\top + z\one\bv^\top + w\bv\bv^\top\big)
+= c_0\big((1+y)(1+z) + w(1-x)\big) + c_1\big((w+1)x - yz\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the Schur complement identity for bordered matrices,
+\[
+\det(A + U P U^\top) = \det\begin{pmatrix}
+A & -x\one - y\bv & -z\one - w\bv \\
+\one^\top & 1 & 0 \\
+\bv^\top & 0 & 1
+\end{pmatrix}.
+\]
+Add $y$ times column $r$ to column $N+1$ and $w$ times column $r$ to column $N+2$; using $Ae_r=\bv$, $\one^\top e_r=1$, and $\bv^\top e_r=1$, the matrix becomes
+\[
+\begin{pmatrix}
+A & -x\one & -z\one \\
+\one^\top & 1+y & w \\
+\bv^\top & y & 1+w
+\end{pmatrix}.
+\]
+Now subtract row $r$ from row $N+2$; since $e_r^\top A=\bv^\top$ and the $r$-th entry of $\one$ is $1$, we obtain
+\[
+\begin{pmatrix}
+A & -x\one & -z\one \\
+\one^\top & 1+y & w \\
+0 & x+y & 1+w+z
+\end{pmatrix}.
+\]
+Expanding along the last row yields
+\begin{align*}
+\det(A + U P U^\top)
+&= (1+w+z)\det\begin{pmatrix}A & -x\one\\ \one^\top & 1+y\end{pmatrix}
+ - (x+y)\det\begin{pmatrix}A & -z\one\\ \one^\top & w\end{pmatrix} \\
+&= (1+w+z)\big((1+y)c_0 + x c_1\big) - (x+y)\big(w c_0 + z c_1\big) \\
+&= c_0\big((1+y)(1+z) + w(1-x)\big) + c_1\big((w+1)x - yz\big). \qedhere
+\end{align*}
+\end{proof}
+
+Notice that Lemma~\ref{lem:rank2} applies immediately to $A_I^{(-1)}=[\chi(j+k-1)]_{j,k\in I}$ for \emph{any} index set $I$ containing $1$, with $r=1$: indeed $(A_I^{(-1)})_{j,1}=\chi(j)=\bv_j$, $(A_I^{(-1)})_{1,k}=\chi(k)=\bv_k$, and $\chi(1)=1$. Thus Theorem~\ref{thm:41_44}(a)--(d) reduce completely to evaluating the one-variable determinants $\det(A_I^{(-1)}+x\one\one^\top)$.
+
+For Theorems~\ref{thm:45_46} and~\ref{thm:35_36}, we also use the standard bordered-minor identity.
+
+\begin{lemma}[Gram-Matrix Formula for Perturbed Principal Minors]\label{lem:gram}
+Let $M$ be an invertible $N\times N$ matrix, let $U=[\one,\bv]\in\C^{N\times 2}$, $P=\begin{pmatrix}x & z\\ y & w\end{pmatrix}$, and let $E=[e_{i_1},\dots,e_{i_r}]\in\C^{N\times r}$ be the coordinate basis vectors of an index subset $J=\{i_1,\dots,i_r\}\subseteq\{1,\dots,N\}$. Then the principal minor of $M+UPU^\top$ on the complement $J^c$ equals
+\begin{equation}\label{eq:gram}
+\det\big((M + U P U^\top)[J^c, J^c]\big)
+= \det(M)\cdot\det\begin{pmatrix}
+E^\top M^{-1} E & E^\top M^{-1} U P \\
+U^\top M^{-1} E & I_2 + U^\top M^{-1} U P
+\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Deleting the rows and columns indexed by $J$ is given by the bordered determinant
+\[
+\det\big((M + U P U^\top)[J^c, J^c]\big)
+= \det\begin{pmatrix} 0 & E^\top \\ -E & M + U P U^\top \end{pmatrix}
+= \det\begin{pmatrix} 0 & E^\top & 0 \\ -E & M & -UP \\ 0 & U^\top & I_2 \end{pmatrix}.
+\]
+Taking the Schur complement of the invertible central block $M$ directly produces \eqref{eq:gram}.
+\end{proof}
+
+\section{Cyclotomic Vandermonde Factorization and Residue Sums}\label{sec:cyclotomic}
+
+Let $Q=\{r\in\{1,\dots,p-1\}:\chi(r)=1\}$ and $N=\{s\in\{1,\dots,p-1\}:\chi(s)=-1\}$ be the sets of quadratic residues and nonresidues modulo $p$ ($|Q|=|N|=n$). For every integer $m$, the Gauss sum gives
+\begin{equation}\label{eq:chi_fourier}
+\chi(m) = \frac{1}{G} + \frac{2}{G}\sum_{r\in Q}\zeta^{rm} - \frac{p}{G}\,\mathbf{1}_{p\mid m}.
+\end{equation}
+Define the $n+1$ distinct nodes $x_0=1$ and $x_r=\zeta^r$ ($r\in Q$), together with the monic polynomials
+\[
+f_Q(X) = \prod_{r\in Q}(X-\zeta^r),\qquad f_N(X)=\prod_{s\in N}(X-\zeta^s),\qquad g(X)=(X-1)f_Q(X).
+\]
+Since $p>3$, $4\in Q$ and $4\not\equiv 1\pmod p$; multiplication by $4$ permutes $Q$, so $4\sum_{r\in Q}r\equiv\sum_{r\in Q}r\pmod p$, forcing $p\mid\sum_{r\in Q}r$ and likewise $p\mid\sum_{s\in N}s$. Consequently
+\begin{equation}\label{eq:prod_roots}
+\prod_{r\in Q}\zeta^r = \prod_{s\in N}\zeta^s = 1,\qquad f_Q(0)=f_N(0)=\epsilon,\qquad g(0)=-\epsilon,\qquad \frac{f_N(0)}{g(0)}=-1.
+\end{equation}
+Furthermore, the node sums are
+\[
+S_1 := \sum_{\alpha\in\{0\}\cup Q} x_\alpha = \frac{1+G}{2},\qquad
+S_{-1} := \sum_{\alpha\in\{0\}\cup Q} x_\alpha^{-1} = \frac{1+\epsilon G}{2}.
+\]
+
+\begin{lemma}[Residue Sums]\label{lem:residues}
+For each $k\in\Z$, set $R_k := \sum_{\alpha\in\{0\}\cup Q} x_\alpha^k / g'(x_\alpha)^2$. Then for every prime $p>3$:
+\begin{align*}
+R_{-3} &= \frac{1+\epsilon G}{p}, & R_{-2} &= \frac{1}{p}, & R_{-1} &= \frac{1}{p}, & R_0 &= \frac{1+G}{p}, & R_1 &= \frac{(1+G)^2 + (1+\chi_2 G)}{2p}.
+\end{align*}
+In addition, $\sum_\alpha x_\alpha^{-1}/g'(x_\alpha) = \epsilon$ and $\sum_\alpha x_\alpha^{-2}/g'(x_\alpha) = \epsilon S_{-1}$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $g(X)f_N(X)=X^p-1$ at any root $x_\alpha$ of $g(X)$ gives $g'(x_\alpha)f_N(x_\alpha)=p x_\alpha^{p-1}=p x_\alpha^{-1}$, so $1/g'(x_\alpha)=x_\alpha f_N(x_\alpha)/p$. Hence
+\[
+R_k = \frac{1}{p}\sum_{\alpha\in\{0\}\cup Q}\frac{x_\alpha^{k+1}f_N(x_\alpha)}{g'(x_\alpha)}
+= \frac{1}{p}\sum_{\alpha\in\{0\}\cup Q}\Res_{X=x_\alpha}\!\left(\frac{X^{k+1}f_N(X)}{g(X)}\right).
+\]
+By the residue theorem on $\mathbb{P}^1(\C)$, this equals $-\frac{1}{p}\big(\Res_{X=0}+\Res_{X=\infty}\big)\!\left(\frac{X^{k+1}f_N(X)}{g(X)}\right)$.
+Near $X=\infty$,
+\[
+\frac{f_N(X)}{g(X)} = \frac{1}{X}\exp\!\left(\sum_{m\ge 1}\frac{1+\chi(m)G}{m X^m}\right)
+= \frac{1}{X} + \frac{1+G}{X^2} + \frac{(1+G)^2+(1+\chi_2 G)}{2X^3} + O(X^{-4}).
+\]
+Since $-\Res_{X=\infty}\phi(X)=[X^{-1}]\phi(X)$ and $X^{k+1}f_N(X)/g(X)$ is holomorphic at $0$ for $k\ge -1$, reading off the coefficients gives $R_{-1}, R_0, R_1$.
+Near $X=0$, using \eqref{eq:prod_roots},
+\[
+\frac{f_N(X)}{g(X)} = -\exp\!\left(\sum_{m\ge 1}\frac{1+\epsilon\chi(m)G}{m}X^m\right) = -1 - (1+\epsilon G)X + O(X^2).
+\]
+For $k\in\{-2,-3\}$, $X^{k+1}f_N(X)/g(X)=O(X^{-2})$ at $\infty$ has zero residue at $\infty$, so $R_k=-\frac{1}{p}\Res_{X=0}\frac{X^{k+1}f_N(X)}{g(X)}$ yields $R_{-2}$ and $R_{-3}$.
+Similarly, $\sum_\alpha x_\alpha^k/g'(x_\alpha)=-\Res_{X=0}(X^k/g(X))$ for $k\in\{-1,-2\}$; from $1/g(X)=-\epsilon\exp(\sum_{m\ge 1} S_{-m} X^m/m)=-\epsilon(1+S_{-1}X+O(X^2))$, we obtain the last two sums.
+\end{proof}
+
+\begin{lemma}[Value of $f_Q(1)=g'(1)$]\label{lem:fQ1}
+Let $p>3$ be prime. Then:
+\begin{enumerate}
+\item[(i)] If $p\equiv 1\pmod 4$, $g'(1)=f_Q(1)=\sqrt{p}\,\varepsilon_p^{-h(p)}=G(-a_p+b_p G)$, so $\gamma := p/g'(1)^2 = (a_p+b_p G)^2$ satisfies
+\[
+\gamma + 1 = 2b_p G(a_p+b_p G),\qquad \gamma - 1 = 2a_p(a_p+b_p G).
+\]
+\item[(ii)] If $p\equiv 3\pmod 4$, $g'(1)=f_Q(1)=-\eta G$, where $\eta=(-1)^{(h(-p)-1)/2}$, and hence $\gamma := p/g'(1)^2 = -1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is Dirichlet's class number formula (see \cite[Section 1]{Sun2024}) combined with \eqref{eq:norm}: $(a_p+b_p G)^2 \pm 1 = (a_p^2+p b_p^2\pm 1)+2a_p b_p G$, and $a_p^2+p b_p^2+1=2p b_p^2$, $a_p^2+p b_p^2-1=2a_p^2$.
+For part~(ii), $1-\zeta^r = -2i\sin(\pi r/p)e^{\pi i r/p}$ with $\sin(\pi r/p)>0$. Since $f_Q(1)\overline{f_Q(1)}=f_Q(1)f_N(1)=p$, we have $|f_Q(1)|=\sqrt{p}$. Moreover, by Dirichlet's formula $h(-p)=-\frac{1}{p}\sum_{a=1}^{p-1}a\chi(a)$,
+\[
+\sum_{r\in Q} r = \frac{1}{2}\sum_{a=1}^{p-1}a(1+\chi(a)) = \frac{p(p-1)}{4} - \frac{p h(-p)}{2},
+\]
+so $e^{\frac{\pi i}{p}\sum_{r\in Q}r} = i^n (-i)^{h(-p)}$. Multiplying by $(-i)^n$ gives $(-i)^{h(-p)} = -\eta i$, whence $f_Q(1) = -\eta i\sqrt{p} = -\eta G$ and $\gamma = p/(\eta^2 G^2) = p/(-p) = -1$.
+\end{proof}
+
+Now let $V=[x_\alpha^j]_{0\le j\le n,\,\alpha\in\{0\}\cup Q}$ be the $(n+1)\times(n+1)$ Vandermonde matrix. The rows of $V^{-1}$ are the coefficient vectors of the Lagrange polynomials $\ell_\alpha(X)=g(X)/(g'(x_\alpha)(X-x_\alpha))$. In particular,
+\begin{align}
+[X^n]\ell_\alpha(X) &= \frac{1}{g'(x_\alpha)}, &
+[X^{n-1}]\ell_\alpha(X) &= \frac{x_\alpha - S_1}{g'(x_\alpha)}, \label{eq:lag_hi}\\
+[X^0]\ell_\alpha(X) &= \frac{\epsilon}{x_\alpha g'(x_\alpha)}, &
+[X^1]\ell_\alpha(X) &= \frac{\epsilon(x_\alpha^{-1} - S_{-1})}{x_\alpha g'(x_\alpha)}. \label{eq:lag_lo}
+\end{align}
+For $\sigma\in\{1,0,-1\}$, define the diagonal matrix
+\[
+D^{(\sigma)}(x) = \operatorname{diag}\!\left(x+\frac{1}{G},\ \frac{2}{G}x_{r_1}^\sigma,\ \dots,\ \frac{2}{G}x_{r_n}^\sigma\right),
+\]
+and set $M(x):=V D^{(1)}(x) V^\top$, $M_0:=V D^{(0)}(0) V^\top$, and $N(x):=V D^{(-1)}(x) V^\top$. By \eqref{eq:prod_roots}, $\prod_{r\in Q} x_r = 1$, so
+\begin{equation}\label{eq:det_eq}
+\det N(x) = \det M(x), \qquad \det M_0 = \det M(0).
+\end{equation}
+By \eqref{eq:chi_fourier}, the entries of $M(x)$, $M_0$, and $N(x)$ are:
+\begin{align}
+A^*(x) := \big[x+\chi(j+k+1)\big]_{0\le j,k\le n} &= M(x) - \frac{p}{G}\,e_n e_n^\top, \label{eq:Astar}\\
+A_0 := \big[\chi(j+k)\big]_{0\le j,k\le n} &= M_0 - \frac{p}{G}\,e_0 e_0^\top, \label{eq:A0}\\
+A_{4.3}(x) := \big[x+\chi(j+k-1)\big]_{0\le j,k\le n} &= N(x) - \frac{p}{G}\big(e_0 e_1^\top + e_1 e_0^\top\big). \label{eq:A43}
+\end{align}
+Setting $Q_k := \sum_{r\in Q} x_r^k / g'(x_r)^2 = R_k - \gamma/p$ and $d_0(x)=x+1/G=(Gx+1)/G$, every entry of $M(x)^{-1}$, $N(x)^{-1}$, and $M_0^{-1}$ is given by
+\[
+\big((V D^{(\sigma)}(x) V^\top)^{-1}\big)_{j,k}
+= \frac{([X^j]\ell_0)([X^k]\ell_0)}{d_0(x)} + \frac{G}{2}\sum_{r\in Q} x_r^{-\sigma}([X^j]\ell_r)([X^k]\ell_r).
+\]
+In particular, using $Q_{-1}=(1-\gamma)/p$,
+\[
+1 - \frac{p}{G}\,M(x)^{-1}_{n,n}
+= 1 - \frac{\gamma}{Gx+1} - \frac{1-\gamma}{2}
+= \frac{(1+\gamma)Gx + (1-\gamma)}{2(Gx+1)}
+= \begin{cases}
+\dfrac{(a_p+b_p G)(p b_p x - a_p)}{Gx+1} & p\equiv 1\pmod 4,\\[6pt]
+\dfrac{1}{Gx+1} & p\equiv 3\pmod 4.
+\end{cases}
+\]
+Since $A^*(x)$ is $C_p^*(x)$ reindexed by $0\le j,k\le n$, combining $\det A^*(x)=\det M(x)\big(1-\frac{p}{G}M(x)^{-1}_{n,n}\big)$ with \eqref{eq:chapman2} and \eqref{eq:det_eq} immediately yields:
+\begin{equation}\label{eq:detM}
+\det M(x) = \det N(x) = \begin{cases}
+\chi_2 2^n(-a_p+b_p G)(Gx+1) & p\equiv 1\pmod 4,\\
+2^n(Gx+1) & p\equiv 3\pmod 4,
+\end{cases}
+\end{equation}
+and $\det M_0 = \det M(0)$.
+
+\section{Proof of Theorem \ref{thm:41_44} (Conjectures 4.1--4.4)}\label{sec:41_44}
+
+Since $1\in I$ in all four parts of Theorem~\ref{thm:41_44}, Lemma~\ref{lem:rank2} reduces every four-variable formula to the one-variable determinant $\det(A_I^{(-1)}+x\one\one^\top)=c_0+c_1 x$.
+
+\subsection*{Part (a): Conjecture 4.1}
+For $I=\{1,\dots,n\}$ and $I=\{1,\dots,n+1\}$, the one-variable determinants are $\det C_p(x)$ and $\det C_p^*(x)$, given by \eqref{eq:chapman1}--\eqref{eq:chapman2}. Substituting $(c_0,c_1)$ into \eqref{eq:rank2} immediately gives all four formulas of Conjecture~4.1.
+
+\subsection*{Part (b): Conjecture 4.2}
+Shifting indices by $1$ identifies $[x+\chi(j+k-1)]_{1\le j,k\le n-1}$ with $A^*(x)[\{0,\dots,n-2\},\{0,\dots,n-2\}] = M(x)[\{0,\dots,n-2\},\{0,\dots,n-2\}]$. By Jacobi's complementary minor identity on $M(x)$,
+\[
+\det\big(A_{4.2}(x)\big) = \det M(x)\cdot\big(M(x)^{-1}_{n-1,n-1} M(x)^{-1}_{n,n} - (M(x)^{-1}_{n-1,n})^2\big).
+\]
+By \eqref{eq:lag_hi} and Lemma~\ref{lem:residues}, with $D=Gx+1$,
+\begin{align*}
+M(x)^{-1}_{n,n} &= \frac{\gamma G}{pD} + \frac{G}{2}Q_{-1}, &
+M(x)^{-1}_{n-1,n} &= \frac{\gamma G(1-S_1)}{pD} + \frac{G}{2}(Q_0 - S_1 Q_{-1}), \\
+M(x)^{-1}_{n-1,n-1} &= \frac{\gamma G(1-S_1)^2}{pD} + \frac{G}{2}(Q_1 - 2S_1 Q_0 + S_1^2 Q_{-1}).
+\end{align*}
+Expanding using $Q_k=R_k-\gamma/p$, $S_1=(1+G)/2$, Lemma~\ref{lem:fQ1}, and \eqref{eq:detM}, the denominator $D$ cancels and we obtain
+\[
+\det A_{4.2}(x) = \begin{cases}
+\chi_2 2^{n-2}\big((a_p+(\chi_2-2)b_p) + ((2-\chi_2)a_p - p b_p)x\big) & p\equiv 1\pmod 4,\\
+2^{n-2}\big(-1 + (\chi_2-2)x\big) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+Substituting $(c_0,c_1)$ into \eqref{eq:rank2} proves Conjecture~4.2.
+
+\subsection*{Part (c): Conjecture 4.3}
+By \eqref{eq:A43}, $A_{4.3}(x) = N(x) - \frac{p}{G}(e_0 e_1^\top + e_1 e_0^\top)$. Applying the rank-two matrix determinant lemma to $N(x)$ gives
+\begin{equation}\label{eq:f43}
+\det A_{4.3}(x) = \det N(x)\left(\Big(1-\frac{p}{G}N_{0,1}\Big)^2 - \frac{p^2}{G^2} N_{0,0} N_{1,1}\right),
+\end{equation}
+where $N_{j,k}:=N(x)^{-1}_{j,k}$. Since $D^{(-1)}(x)$ has $x_r^{-1}$ in place of $x_r$, \eqref{eq:lag_lo} gives
+\begin{align*}
+N_{0,0} &= \frac{\gamma G}{pD} + \frac{G}{2}Q_{-1}, &
+N_{0,1} &= \frac{\gamma G(1-S_{-1})}{pD} + \frac{G}{2}(Q_{-2} - S_{-1} Q_{-1}), \\
+N_{1,1} &= \frac{\gamma G(1-S_{-1})^2}{pD} + \frac{G}{2}(Q_{-3} - 2S_{-1} Q_{-2} + S_{-1}^2 Q_{-1}).
+\end{align*}
+Substituting Lemma~\ref{lem:residues}, Lemma~\ref{lem:fQ1}, and \eqref{eq:detM} into \eqref{eq:f43} simplifies directly to
+\[
+\det A_{4.3}(x) = \begin{cases}
+\chi_2 2^{n-1}\big((p b_p - 2a_p) + (2b_p - a_p)px\big) & p\equiv 1\pmod 4,\\
+2^{n-1}(2 + px) & p\equiv 3\pmod 4.
+\end{cases}
+\]
+Applying Lemma~\ref{lem:rank2} establishes Conjecture~4.3.
+
+\subsection*{Part (d): Conjecture 4.4 and its $p\equiv 1\pmod 4$ companion}
+The matrix $A_{4.4}(x)=[x+\chi(j+k-1)]_{0\le j,k\le n-1}$ is obtained by deleting row~$n$ and column~$n$ from $A_{4.3}(x)=N(x)-\frac{p}{G}(e_0 e_1^\top+e_1 e_0^\top)$. By the Woodbury inverse formula (or equivalently Lemma~\ref{lem:gram} with $J=\{n\}$),
+\[
+\det A_{4.4}(x) = \det N(x)\left(N_{n,n}\,F_{4.3} + \frac{p^2}{G^2} N_{1,1} N_{0,n}^2 + \frac{2p}{G}\Big(1-\frac{p}{G}N_{0,1}\Big)N_{0,n}N_{1,n} + \frac{p^2}{G^2} N_{0,0} N_{1,n}^2\right),
+\]
+where $F_{4.3}=(1-\frac{p}{G}N_{0,1})^2-\frac{p^2}{G^2}N_{0,0}N_{1,1}$, and by \eqref{eq:lag_hi}--\eqref{eq:lag_lo},
+\begin{align*}
+N_{0,n} &= \epsilon\left(\frac{\gamma G}{pD} + \frac{G}{2}Q_0\right), &
+N_{1,n} &= \epsilon\left(\frac{\gamma G(1-S_{-1})}{pD} + \frac{G}{2}(Q_{-1} - S_{-1} Q_0)\right), &
+N_{n,n} &= \frac{\gamma G}{pD} + \frac{G}{2}Q_1.
+\end{align*}
+Direct polynomial reduction (independently verified in \texttt{scripts/verify\_symbolic.py}) cancels $D^2$ and yields
+\[
+\det A_{4.4}(x) = \begin{cases}
+\chi_2 2^{n-2}(c_0 + c_1 x) & p\equiv 1\pmod 4,\\
+2^{n-2}\big((\tfrac{p}{2}-2-\chi_2) + (\tfrac{p}{2}(2-\chi_2)-4)x\big) & p\equiv 3\pmod 4,
+\end{cases}
+\]
+with $c_0,c_1$ as stated in Theorem~\ref{thm:41_44}(d). Applying Lemma~\ref{lem:rank2} finishes the proof. \qed
+
+\section{Proof of Theorem \ref{thm:45_46} (Conjectures 4.5 and 4.6)}\label{sec:45_46}
+
+Set $A^* := A^*(0) = M(0) - \frac{p}{G} e_n e_n^\top$. Here $\one = V e_{\text{node }0}$, while by \eqref{eq:chi_fourier} the vector $\bv=(\chi(j))_{0\le j\le n}$ satisfies
+\[
+\bv = V\mathbf{c} - \frac{p}{G} e_0, \qquad \mathbf{c} = \left(\frac{1}{G},\,\frac{2}{G},\,\dots,\,\frac{2}{G}\right)^\top.
+\]
+Let $M_0^*:=M(0)$. Using $M_0^* = V D^{(1)}(0) V^\top$ and Lemma~\ref{lem:residues}, we compute all inner products with $(M_0^*)^{-1}$:
+\begin{itemize}
+\item $\one^\top (M_0^*)^{-1} \one = G$, $\one^\top (M_0^*)^{-1} e_n = G/g'(1)$, $\one^\top (M_0^*)^{-1} e_0 = \epsilon G/g'(1)$, $\one^\top (M_0^*)^{-1} (V\mathbf{c}) = 1$;
+\item $(V\mathbf{c})^\top (M_0^*)^{-1} (V\mathbf{c}) = \frac{1}{G} + \frac{2}{G}\sum_{r\in Q} x_r^{-1} = \epsilon$;
+\item $(V\mathbf{c})^\top (M_0^*)^{-1} e_n = \sum_\alpha \frac{1}{x_\alpha g'(x_\alpha)} = \epsilon$, and $(V\mathbf{c})^\top (M_0^*)^{-1} e_0 = \epsilon\sum_\alpha \frac{1}{x_\alpha^2 g'(x_\alpha)} = S_{-1}$;
+\item Since $R_{-2}=R_{-1}=1/p$, we have $Q_{-2}=Q_{-1}=(1-\gamma)/p$, so $(M_0^*)^{-1}_{0,n} = \epsilon (M_0^*)^{-1}_{n,n}$;
+\item Since $Q_{-3}-Q_{-1}=R_{-3}-R_{-1}=\epsilon G/p$, we have $(M_0^*)^{-1}_{0,0} - (M_0^*)^{-1}_{n,n} = \frac{G}{2}\cdot\frac{\epsilon G}{p} = \frac{1}{2}$.
+\end{itemize}
+
+By Sherman--Morrison,
+\[
+(A^*)^{-1} = (M_0^*)^{-1} + \frac{p/G}{\Delta_0}\big((M_0^*)^{-1} e_n\big)\big((M_0^*)^{-1} e_n\big)^\top,
+\qquad \Delta_0 := 1 - \frac{p}{G}(M_0^*)^{-1}_{n,n} = \frac{1-\gamma}{2}.
+\]
+Because $(M_0^*)^{-1}_{0,n}=\epsilon (M_0^*)^{-1}_{n,n}$, we get $\bv^\top (M_0^*)^{-1} e_n = \epsilon - \frac{p}{G}\epsilon(M_0^*)^{-1}_{n,n} = \epsilon\Delta_0$. Consequently:
+\begin{align*}
+\one^\top (A^*)^{-1} \bv &= \left(1 - \frac{\epsilon p}{g'(1)}\right) + \frac{p/G}{\Delta_0}\cdot\frac{G}{g'(1)}\cdot \epsilon\Delta_0 = 1, \\
+\bv^\top (A^*)^{-1} \bv &= \epsilon - \frac{2p}{G}S_{-1} + \frac{p^2}{G^2}(M_0^*)^{-1}_{0,0} + \frac{p}{G}\Delta_0
+= \epsilon + \frac{p}{G}(1-2S_{-1}) + \frac{p^2}{G^2}\cdot\frac{1}{2} = -\epsilon\,\frac{p-2}{2},
+\end{align*}
+where we used $1-2S_{-1}=-\epsilon G$ and $p^2/G^2=\epsilon p$.
+
+Evaluating the remaining entries involving $e_0$ via Lemma~\ref{lem:fQ1} gives the exact $3\times 3$ Gram matrix $\mathcal{G} = [e_0,\one,\bv]^\top (A^*)^{-1} [e_0,\one,\bv]$:
+\begin{itemize}
+\item When $p\equiv 3\pmod 4$: $\gamma=-1$, $(M_0^*)^{-1}_{n,n}=(M_0^*)^{-1}_{0,n}=0$, $(M_0^*)^{-1}_{0,0}=\frac{1}{2}$, $g'(1)=-\eta G$, whence
+\begin{equation}\label{eq:gram3}
+\mathcal{G} = \begin{pmatrix} \frac{1}{2} & \eta & \frac{1}{2} \\ \eta & 0 & 1 \\ \frac{1}{2} & 1 & \frac{p-2}{2} \end{pmatrix}.
+\end{equation}
+\item When $p\equiv 1\pmod 4$: $(M_0^*)^{-1}_{n,n}=(M_0^*)^{-1}_{0,n}=b_p(a_p+b_p G)$, $\Delta_0=-a_p(a_p+b_p G)$, $G/g'(1)=a_p+b_p G$, whence
+\begin{equation}\label{eq:gram1}
+a_p\,\mathcal{G} = \begin{pmatrix} \frac{a_p}{2}-b_p & -1 & \frac{a_p}{2} \\ -1 & -p b_p & a_p \\ \frac{a_p}{2} & a_p & -\frac{p-2}{2}a_p \end{pmatrix}.
+\end{equation}
+\end{itemize}
+
+\subsection*{Proof of Conjecture 4.5}
+Applying Lemma~\ref{lem:gram} with $J=\emptyset$ (i.e.\ the matrix determinant lemma) to the bottom-right $2\times 2$ block of \eqref{eq:gram3} and \eqref{eq:gram1}, multiplied by $\det A^* = 2^n$ ($p\equiv 3\pmod 4$) or $\det A^* = -\chi_2 2^n a_p$ ($p\equiv 1\pmod 4$), yields both cases of Theorem~\ref{thm:45_46}(a) in one line.
+
+\subsection*{Proof of Conjecture 4.6 and properties of $n_p$}
+Applying Lemma~\ref{lem:gram} with $J=\{0\}$ to \eqref{eq:gram3} gives the $p\equiv 3\pmod 4$ formula directly. For $p\equiv 1\pmod 4$, substituting \eqref{eq:gram1} into Lemma~\ref{lem:gram} yields $\Delta_{\{1,\dots,n\}}^{(1)}(x,y,z,w) = -\chi_2 2^n a_p^{-2}\det M_3$, where
+\[
+M_3 = \begin{pmatrix}
+\frac{a_p}{2}-b_p & -x + \frac{a_p}{2}y & -z + \frac{a_p}{2}w \\
+-1 & a_p - p b_p x + a_p y & -p b_p z + a_p w \\
+\frac{a_p}{2} & a_p x - \frac{p-2}{2}a_p y & a_p + a_p z - \frac{p-2}{2}a_p w
+\end{pmatrix}.
+\]
+Factoring $a_p$ out of row~3, then adding $(\frac{a_p}{2}-b_p)$ times row~2 to row~1 and using \eqref{eq:norm} ($p b_p^2 = a_p^2 + 1$), every entry of row~1 becomes divisible by $a_p$. Factoring out this second $a_p$ cancels $a_p^{-2}$ completely, and expanding the resulting $2\times 2$ determinant (again using $a_p^2 - p b_p^2 = -1$) gives the exact four-variable formula of Theorem~\ref{thm:45_46}(b) with $n_p = \frac{p(p-1)}{4}b_p - \frac{p-3}{2}a_p - 1$.
+
+Finally, we prove that $n_p$ is a positive integer for every prime $p\equiv 1\pmod 4$:
+\begin{itemize}
+\item \emph{Integrality:} From $(2a_p)^2 - p(2b_p)^2 = -4$ with $p\equiv 1\pmod 4$, we have $2a_p\equiv 2b_p\pmod 2$. If $p\equiv 1\pmod 8$, reducing modulo~$8$ rules out $2a_p,2b_p$ both odd (since $1-1=0\not\equiv -4\pmod 8$), so $a_p,b_p\in\Z$ and $\frac{p-1}{4}$ is even, hence $n_p\in\Z$. If $p\equiv 5\pmod 8$, then $\frac{p(p-1)}{4}$ and $\frac{p-3}{2}$ are both odd, so $\frac{p(p-1)}{4}b_p - \frac{p-3}{2}a_p = \frac{\text{odd}\cdot(2b_p)-\text{odd}\cdot(2a_p)}{2}\in\Z$.
+\item \emph{Positivity:} For $p=5$, $a_5=b_5=\frac{1}{2}$ gives $n_5=1>0$. For $p\ge 13$, \eqref{eq:norm} gives $a_p<\sqrt{p}\,b_p<\frac{p}{3}b_p$, and since $b_p\ge\frac{1}{2}$,
+\[
+n_p > \left(\frac{p(p-1)}{4} - \frac{p(p-3)}{6}\right)b_p - 1 = \frac{p(p+3)}{12}\,b_p - 1 \ge \frac{13\cdot 16}{24} - 1 > 7 > 0. \qed
+\]
+\end{itemize}
+
+\section{Proof of Theorem \ref{thm:35_36} (Conjectures 3.5(i) and 3.6(i))}\label{sec:35_36}
+
+Consider $A_0=[\chi(j+k)]_{0\le j,k\le n} = M_0 - \frac{p}{G}e_0 e_0^\top$ from \eqref{eq:A0}. Deleting row~$0$ and column~$0$ completely removes the rank-one correction $-\frac{p}{G}e_0 e_0^\top$, so:
+\begin{itemize}
+\item Conjecture~3.5(i) is the principal minor of $M_0 + U P U^\top$ for $J=\{0\}$;
+\item Conjecture~3.6(i) is the principal minor of $M_0 + U P U^\top$ for $J=\{0,n\}$.
+\end{itemize}
+Because column~$0$ of $A_0$ is $\bv$, we have $\bv = A_0 e_0 = M_0 e_0 - \frac{p}{G} e_0$, so $M_0^{-1}\bv = e_0 - \frac{p}{G} M_0^{-1} e_0$. Since $M_0 = V D^{(0)}(0) V^\top$ with $d_0=1/G$ and $d_r=2/G$, formulas \eqref{eq:lag_hi}--\eqref{eq:lag_lo} and Lemma~\ref{lem:residues} give the entire $4\times 4$ Gram matrix of $\{e_0,e_n,\one,\bv\}$ under $M_0^{-1}$:
+\begin{align*}
+(M_0^{-1})_{0,0} &= \frac{G(1+\gamma)}{2p}, &
+(M_0^{-1})_{0,n} &= \epsilon\,\frac{G(1+\gamma)}{2p}, &
+(M_0^{-1})_{n,n} &= \frac{G(1+G+\gamma)}{2p}, \\
+e_0^\top M_0^{-1}\one &= \frac{\epsilon G}{g'(1)}, &
+e_n^\top M_0^{-1}\one &= \frac{G}{g'(1)}, &
+\one^\top M_0^{-1}\one &= G, \\
+e_0^\top M_0^{-1}\bv &= \frac{1-\gamma}{2}, &
+e_n^\top M_0^{-1}\bv &= -\epsilon\,\frac{1+\gamma}{2}, &
+\one^\top M_0^{-1}\bv &= 1 - \frac{\epsilon p}{g'(1)}, \\
+\bv^\top M_0^{-1}\bv &= \frac{p(\gamma-1)}{2G}.
+\end{align*}
+Substituting these entries, Lemma~\ref{lem:fQ1}, and $\det M_0 = \det M(0)$ from \eqref{eq:detM} into Lemma~\ref{lem:gram} with $J=\{0\}$ (a $3\times 3$ determinant) and $J=\{0,n\}$ (a $4\times 4$ determinant) yields Conjectures~3.5(i) and~3.6(i) directly for both $p\equiv 1\pmod 4$ and $p\equiv 3\pmod 4$. \qed
+
+\section{Reproducibility}
+
+Two self-contained Python~3 scripts (standard library only) accompany this note:
+\begin{itemize}
+\item \texttt{scripts/verify\_symbolic.py} performs exact multivariate polynomial arithmetic over $\Q[p,G,\chi_2,a_p,b_p,\eta,x,y,z,w]$ modulo $G^2=\epsilon p$, $\chi_2^2=\eta^2=1$, and $a_p^2-p b_p^2=-1$, symbolically verifying every determinant identity in Theorems~\ref{thm:41_44}--\ref{thm:35_36}.
+\item \texttt{scripts/verify\_numerical.py} independently checks all nine determinant identities directly against exact rational Gaussian elimination for all primes $5\le p\le 53$, and verifies \eqref{eq:np} against all values of $n_p$ listed in \cite[Remark 4.6]{Sun2024}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{Chapman2004}
+R. Chapman,
+\textit{Determinants of Legendre symbol matrices},
+Acta Arith. \textbf{115} (2004), 231--244.
+
+\bibitem{Sun2024}
+Z.-W. Sun,
+\textit{Problems and results on determinants involving Legendre symbols},
+preprint, arXiv:2405.03626v8 (2024).
+
+\bibitem{Vsemirnov2012}
+M. Vsemirnov,
+\textit{On the evaluation of R. Chapman's ``evil determinant''},
+Linear Algebra Appl. \textbf{436} (2012), 4101--4106.
+
+\bibitem{Vsemirnov2013}
+M. Vsemirnov,
+\textit{On R. Chapman's ``evil determinant'': case $p\equiv 1\pmod 4$},
+Acta Arith. \textbf{159} (2013), 331--344.
+
+\end{thebibliography}
+
+\end{document}

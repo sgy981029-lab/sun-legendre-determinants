@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>孙智伟八条 Legendre 符号行列式猜想的统一证明</title>
+  <style>
+    body {
+      font-family: "Cambria Math", "Times New Roman", "Microsoft YaHei", "PingFang SC", serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 28px 60px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    h1 { font-size: 26px; border-bottom: 2px solid #222; padding-bottom: 10px; }
+    h2 { font-size: 20px; margin-top: 32px; color: #1a3d6d; border-left: 4px solid #1a3d6d; padding-left: 10px; }
+    h3 { font-size: 17px; margin-top: 22px; color: #2b4f81; }
+    .meta { color: #555; font-size: 14px; margin-bottom: 20px; }
+    .box {
+      background: #f5f8fc;
+      border-left: 4px solid #3c6ea8;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+    .formula {
+      margin: 10px 0 10px 24px;
+      font-size: 16px;
+      overflow-x: auto;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+    th, td { border: 1px solid #bbb; padding: 7px 10px; text-align: left; }
+    th { background: #eef3f9; }
+    code { font-family: Consolas, Menlo, monospace; background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 13.5px; }
+    a { color: #1a4d8f; }
+  </style>
+</head>
+<body>
+  <h1>孙智伟八条 Legendre 符号行列式猜想的统一证明</h1>
+  <p class="meta">
+    作者：sgy981029-lab (<code>sgy981029@gmail.com</code>)<br>
+    出处：Z.-W. Sun, <em>Problems and results on determinants involving Legendre symbols</em> (arXiv:2405.03626v8, 2024)<br>
+    完整英文 LaTeX 论文见 <code>paper/sun_legendre_determinants.tex</code>；纯 Python 标准库符号与数值验证见 <code>scripts/</code>。
+  </p>
+
+  <div class="box">
+    <strong>核心成果概览：</strong>用一套完全初等、自包含的<strong>秩二加边引理 + 分圆 Vandermonde 留数引擎</strong>，一次性统一证明了 arXiv:2405.03626 中的 <strong>8 条开放猜想</strong>：
+    <strong>3.5(i)、3.6(i)、4.1(i)–(ii)、4.2、4.3、4.4、4.5、4.6</strong>（覆盖所有素数 p &gt; 3 的 p ≡ 1, 3 (mod 4) 全部情形），并附带两项新结果：
+    <ol>
+      <li>补全了猜想 4.4 在 p ≡ 1 (mod 4) 下的显式公式；</li>
+      <li>将猜想 4.6（p ≡ 1 mod 4）推广到完整四变量 (x, y, z, w)，并给出孙智伟猜想正整数 n<sub>p</sub> 的显式闭式：
+        <div class="formula">n<sub>p</sub> = p(p−1)/4 · b<sub>p</sub> − (p−3)/2 · a<sub>p</sub> − 1 ∈ ℤ<sub>&gt;0</sub>.</div>
+      </li>
+    </ol>
+  </div>
+
+  <h2>1. 记号与总表</h2>
+  <p>
+    设 p &gt; 3 为素数，n = (p−1)/2，χ(·) = (·/p) 为 Legendre 符号（χ(0)=0），ε = χ(−1) = (−1)<sup>n</sup>，χ<sub>2</sub> = (2/p)，ζ = e<sup>2πi/p</sup>，G = Σ<sub>t=1</sub><sup>p−1</sup> χ(t) ζ<sup>t</sup>（G<sup>2</sup> = εp）。
+    当 p ≡ 1 (mod 4) 时，记实二次域 ℚ(√p) 的基本单位 ε<sub>p</sub> 与类数 h(p) 满足 ε<sub>p</sub><sup>h(p)</sup> = a<sub>p</sub> + b<sub>p</sub>√p（a<sub>p</sub><sup>2</sup> − p b<sub>p</sub><sup>2</sup> = −1）；
+    当 p ≡ 3 (mod 4) 时，记 η = (−1)<sup>(h(−p)−1)/2</sup>。记四变量行列式为
+  </p>
+  <div class="formula">
+    Δ<sub>I</sub><sup>(δ)</sup>(x, y, z, w) := det[ x + χ(j+k+δ) + χ(j)y + χ(k)z + χ(jk)w ]<sub>j,k∈I</sub>.
+  </div>
+
+  <table>
+    <tr><th>猜想编号</th><th>平移 δ</th><th>指标集 I</th><th>本文结论</th></tr>
+    <tr><td>Conjecture 3.5(i)</td><td>0</td><td>{1, …, n}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 3.6(i)</td><td>0</td><td>{1, …, n−1}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 4.1(i)–(ii)</td><td>−1</td><td>{1,…,n} 与 {1,…,n+1}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 4.2</td><td>−1</td><td>{1, …, n−1}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 4.3</td><td>−1</td><td>{0, …, n}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 4.4</td><td>−1</td><td>{0, …, n−1}</td><td>证明 p ≡ 3 (mod 4) + 新增 p ≡ 1 (mod 4) 伴随定理</td></tr>
+    <tr><td>Conjecture 4.5</td><td>+1</td><td>{0, …, n}</td><td>完全证明（p ≡ 1, 3 mod 4）</td></tr>
+    <tr><td>Conjecture 4.6</td><td>+1</td><td>{1, …, n}</td><td>完全证明（p ≡ 1, 3 mod 4）+ 闭式 n<sub>p</sub> 与完整四变量推广</td></tr>
+  </table>
+
+  <h2>2. 关键工具一：六行秩二加边引理</h2>
+  <p>
+    对于 δ = −1 且包含指标 1 的任意指标集 I，矩阵 A = [χ(j+k−1)]<sub>j,k∈I</sub> 的第 1 列与第 1 行恰好都是向量 <b>v</b> = (χ(j))<sub>j∈I</sub>，即 A e<sub>1</sub> = <b>v</b>、e<sub>1</sub><sup>T</sup> A = <b>v</b><sup>T</sup> 且 <b>1</b><sup>T</sup> e<sub>1</sub> = <b>v</b><sup>T</sup> e<sub>1</sub> = 1。
+    把四变量行列式写成加边矩阵
+  </p>
+  <div class="formula">
+    det(A + U P U<sup>T</sup>) = det [[ A, −x<b>1</b>−y<b>v</b>, −z<b>1</b>−w<b>v</b> ], [ <b>1</b><sup>T</sup>, 1, 0 ], [ <b>v</b><sup>T</sup>, 0, 1 ]].
+  </div>
+  <p>
+    只需做三步初等行/列变换（将第 1 列的 y 倍、w 倍分别加到最后两列，再从最后一行减去第 1 行），即可在<strong>无需假设 A 可逆</strong>的条件下直接展开得到：
+  </p>
+  <div class="box">
+    若 det(A + x<b>11</b><sup>T</sup>) = c<sub>0</sub> + c<sub>1</sub> x，则对任意 x, y, z, w：
+    <div class="formula">
+      Δ<sub>I</sub><sup>(−1)</sup>(x, y, z, w) = c<sub>0</sub>((1+y)(1+z) + w(1−x)) + c<sub>1</sub>((w+1)x − yz).
+    </div>
+  </div>
+  <p>
+    代入 Chapman (2004) 已知的 det C<sub>p</sub>(x) 和 det C<sub>p</sub><sup>*</sup>(x)，立刻得到<strong>猜想 4.1 的全部四条公式</strong>；同时把猜想 4.2、4.3、4.4 的四变量问题全部降维成单变量行列式 det(A + x<b>11</b><sup>T</sup>)。
+  </p>
+
+  <h2>3. 关键工具二：分圆 Vandermonde 分解与 ℙ<sup>1</sup> 留数定理</h2>
+  <p>
+    令 Q 为模 p 的 n 个二次剩余集合，N 为非剩余集合。由高斯和，对任意整数 m 成立恒等式：
+  </p>
+  <div class="formula">
+    χ(m) = 1/G + (2/G) Σ<sub>r∈Q</sub> ζ<sup>rm</sup> − (p/G) · <b>1</b><sub>p|m</sub>.
+  </div>
+  <p>
+    取节点 x<sub>0</sub> = 1 与 x<sub>r</sub> = ζ<sup>r</sup>（r ∈ Q），构造 (n+1) 阶 Vandermonde 矩阵 V = [x<sub>α</sub><sup>j</sup>] 及多项式 g(X) = (X−1) f<sub>Q</sub>(X)，其中 g(X) f<sub>N</sub>(X) = X<sup>p</sup> − 1。
+    于是三种基础矩阵全部化为 Vandermonde 矩阵乘积 V D<sup>(σ)</sup>(x) V<sup>T</sup> 的低秩扰动：
+  </p>
+  <ul>
+    <li>A<sup>*</sup>(x) = [x + χ(j+k+1)]<sub>0≤j,k≤n</sub> = M(x) − (p/G) e<sub>n</sub> e<sub>n</sub><sup>T</sup>（对应猜想 4.2, 4.5, 4.6）；</li>
+    <li>A<sub>0</sub> = [χ(j+k)]<sub>0≤j,k≤n</sub> = M<sub>0</sub> − (p/G) e<sub>0</sub> e<sub>0</sub><sup>T</sup>（对应猜想 3.5(i), 3.6(i)）；</li>
+    <li>A<sub>4.3</sub>(x) = [x + χ(j+k−1)]<sub>0≤j,k≤n</sub> = N(x) − (p/G)(e<sub>0</sub> e<sub>1</sub><sup>T</sup> + e<sub>1</sub> e<sub>0</sub><sup>T</sup>)（对应猜想 4.3, 4.4）。</li>
+  </ul>
+  <p>
+    因为 g'(x<sub>α</sub>) f<sub>N</sub>(x<sub>α</sub>) = p x<sub>α</sub><sup>−1</sup>，逆矩阵中所有形如 R<sub>k</sub> = Σ<sub>α</sub> x<sub>α</sub><sup>k</sup> / g'(x<sub>α</sub>)<sup>2</sup> 的求和全部变成有理函数 X<sup>k+1</sup> f<sub>N</sub>(X)/g(X) 的留数和，由 ℙ<sup>1</sup>(ℂ) 留数定理瞬间算得全部五个闭式：
+  </p>
+  <div class="formula">
+    R<sub>−3</sub> = (1+εG)/p, &nbsp; R<sub>−2</sub> = 1/p, &nbsp; R<sub>−1</sub> = 1/p, &nbsp; R<sub>0</sub> = (1+G)/p, &nbsp; R<sub>1</sub> = ((1+G)<sup>2</sup> + (1+χ<sub>2</sub>G))/(2p).
+  </div>
+  <p>
+    再结合 Dirichlet 类数公式给出的 g'(1) = f<sub>Q</sub>(1)（p ≡ 1 mod 4 时为 G(−a<sub>p</sub>+b<sub>p</sub>G)，p ≡ 3 mod 4 时为 −ηG），所有逆矩阵边角元及 {e<sub>0</sub>, e<sub>n</sub>, <b>1</b>, <b>v</b>} 的 Gram 矩阵全部得到纯代数闭式，从而一举证明其余七条猜想：
+  </p>
+  <ul>
+    <li><strong>猜想 4.2</strong>：由 M(x)<sup>−1</sup> 在 {n−1, n} 的 2×2 互补子式直接得出；</li>
+    <li><strong>猜想 4.3 与 4.4</strong>：由 N(x)<sup>−1</sup> 在 {0, 1, n} 的秩二修正与 Woodbury 公式得出，并顺带给出 4.4 在 p ≡ 1 (mod 4) 下的新公式；</li>
+    <li><strong>猜想 4.5 与 4.6</strong>：算出 (A<sup>*</sup>)<sup>−1</sup> 在 {e<sub>0</sub>, <b>1</b>, <b>v</b>} 上的极简 3×3 Gram 矩阵（p ≡ 3 mod 4 时为 [[1/2, η, 1/2], [η, 0, 1], [1/2, 1, (p−2)/2]]；p ≡ 1 mod 4 时乘以 a<sub>p</sub> 后为 [[a<sub>p</sub>/2−b<sub>p</sub>, −1, a<sub>p</sub>/2], [−1, −pb<sub>p</sub>, a<sub>p</sub>], [a<sub>p</sub>/2, a<sub>p</sub>, −(p−2)a<sub>p</sub>/2]]），展开即得 4.5、4.6 以及 n<sub>p</sub> = p(p−1)/4·b<sub>p</sub> − (p−3)/2·a<sub>p</sub> − 1；</li>
+    <li><strong>猜想 3.5(i) 与 3.6(i)</strong>：删去 A<sub>0</sub> 的第 0 行列直接消掉了 −(p/G)e<sub>0</sub>e<sub>0</sub><sup>T</sup>，由 M<sub>0</sub><sup>−1</sup> 在 {e<sub>0</sub>, e<sub>n</sub>, <b>1</b>, <b>v</b>} 上的 3×3 与 4×4 Gram 矩阵立即得证。</li>
+  </ul>
+
+  <h2>4. 独立复算与验证</h2>
+  <p>仓库提供两套零依赖 Python 3 验证脚本：</p>
+  <ul>
+    <li><code>python3 scripts/verify_symbolic.py</code>：在精确多元多项式环 ℚ[p, G, χ<sub>2</sub>, a<sub>p</sub>, b<sub>p</sub>, η, x, y, z, w] 中模去关系 G<sup>2</sup>=εp, χ<sub>2</sub><sup>2</sup>=η<sup>2</sup>=1, a<sub>p</sub><sup>2</sup>−pb<sub>p</sub><sup>2</sup>=−1，<strong>对一切素数 p &gt; 3 符号级验证</strong>全部 8 条猜想与 2 项新结果。</li>
+    <li><code>python3 scripts/verify_numerical.py</code>：对 5 ≤ p ≤ 53 的全部 14 个素数用精确分数高斯消元直接计算原矩阵行列式，并复核孙智伟 Remark 4.6 中全部 7 个 n<sub>p</sub> 数值（1, 11, 39, 68, 230, 1441, 256）。</li>
+  </ul>
+</body>
+</html>
