@@ -1,0 +1,11 @@
+name = "sun_determinants"
+version = "0.1.0"
+defaultTargets = ["SunDeterminants"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SunDeterminants"

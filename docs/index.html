@@ -42,7 +42,7 @@
   <p class="meta">
     作者：sgy981029-lab (<code>sgy981029@gmail.com</code>)<br>
     出处：Z.-W. Sun, <em>Problems and results on determinants involving Legendre symbols</em> (arXiv:2405.03626v8, 2024)<br>
-    完整英文 LaTeX 论文见 <code>paper/sun_legendre_determinants.tex</code>；纯 Python 标准库符号与数值验证见 <code>scripts/</code>。
+    完整英文 LaTeX 论文见 <code>paper/sun_legendre_determinants.tex</code>；Lean 4 形式化证明见 <code>lean/</code>；纯 Python 标准库符号与数值验证见 <code>scripts/</code>。
   </p>
 
   <div class="box">
@@ -131,9 +131,16 @@
     <li><strong>猜想 3.5(i) 与 3.6(i)</strong>：删去 A<sub>0</sub> 的第 0 行列直接消掉了 −(p/G)e<sub>0</sub>e<sub>0</sub><sup>T</sup>，由 M<sub>0</sub><sup>−1</sup> 在 {e<sub>0</sub>, e<sub>n</sub>, <b>1</b>, <b>v</b>} 上的 3×3 与 4×4 Gram 矩阵立即得证。</li>
   </ul>
 
-  <h2>4. 独立复算与验证</h2>
-  <p>仓库提供两套零依赖 Python 3 验证脚本：</p>
+  <h2>4. 形式化证明与独立复算验证</h2>
+  <p>本仓库同时提供 <strong>Lean 4 机器形式化验证</strong> 与 <strong>两套零依赖 Python 3 验证脚本</strong>：</p>
   <ul>
+    <li><strong>Lean 4 + Mathlib4（<code>v4.36.0</code>，零 <code>sorry</code>、零全局公理）</strong>：位于 <code>lean/SunDeterminants/</code>，通过 <code>cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build SunDeterminants</code> 完整通过编译。
+      <ul>
+        <li><code>Bordering.lean</code>：在任意交换环上无条件证明秩二加边引理（Lemma 2.1），在任意域上无条件证明 Gram 子式引理（Lemma 2.2）。</li>
+        <li><code>Conjecture41.lean</code>：基于 Mathlib 的 <code>legendreSym</code> 构造实际 Legendre 符号矩阵，证明矩阵级行列式约化与猜想 4.1(i)–(ii) 全部情形。</li>
+        <li><code>ResidueEngine.lean</code>：无条件证明 n<sub>p</sub> ∈ ℤ<sub>&gt;0</sub>（对一切素数 p ≥ 5, p ≡ 1 mod 4），并以显式定理假设（而非全局公理）接驳 Chapman (2004)、Dirichlet 类数公式与分圆留数和，形式化证明猜想 3.5(i)、3.6(i)、4.2、4.3、4.4（含 p ≡ 1 mod 4 新定理）、4.5 与 4.6（含完整四变量推广）。</li>
+      </ul>
+    </li>
     <li><code>python3 scripts/verify_symbolic.py</code>：在精确多元多项式环 ℚ[p, G, χ<sub>2</sub>, a<sub>p</sub>, b<sub>p</sub>, η, x, y, z, w] 中模去关系 G<sup>2</sup>=εp, χ<sub>2</sub><sup>2</sup>=η<sup>2</sup>=1, a<sub>p</sub><sup>2</sup>−pb<sub>p</sub><sup>2</sup>=−1，<strong>对一切素数 p &gt; 3 符号级验证</strong>全部 8 条猜想与 2 项新结果。</li>
     <li><code>python3 scripts/verify_numerical.py</code>：对 5 ≤ p ≤ 53 的全部 14 个素数用精确分数高斯消元直接计算原矩阵行列式，并复核孙智伟 Remark 4.6 中全部 7 个 n<sub>p</sub> 数值（1, 11, 39, 68, 230, 1441, 256）。</li>
   </ul>

@@ -2,10 +2,11 @@
 
 > **在线阅读（GitHub Pages）：** https://sgy981029-lab.github.io/sun-legendre-determinants/
 > · [LaTeX 论文源码](paper/sun_legendre_determinants.tex)
+> · [Lean 4 形式化证明](lean/)
 > · [精确符号验证脚本](scripts/verify_symbolic.py)
 > · [精确数值验证脚本](scripts/verify_numerical.py)
 
-A self-contained proof of **eight open conjectures** from Z.-W. Sun's preprint *Problems and results on determinants involving Legendre symbols* ([arXiv:2405.03626](https://arxiv.org/abs/2405.03626)), together with **two new extensions**, backed by exact symbolic and numerical Python 3 verification scripts (standard library only).
+A self-contained proof of **eight open conjectures** from Z.-W. Sun's preprint *Problems and results on determinants involving Legendre symbols* ([arXiv:2405.03626](https://arxiv.org/abs/2405.03626)), together with **two new extensions**, backed by a **zero-`sorry` Lean 4 + Mathlib4 formalization** and exact symbolic/numerical Python 3 verification scripts (standard library only).
 
 ## Summary of Results
 
@@ -46,23 +47,56 @@ All eight conjectures follow from two elementary ingredients:
 
 ---
 
+## Lean 4 + Mathlib4 Formalization (`lean/`)
+
+The [`lean/`](lean/) directory contains a complete, **zero-`sorry`, zero-global-axiom** Lean 4 (`v4.36.0` + Mathlib4) formalization (`lake build SunDeterminants`):
+
+- **[`lean/SunDeterminants/Bordering.lean`](lean/SunDeterminants/Bordering.lean)** *(unconditional)*: Proves the **Rank-Two Bordering Lemma** (`rank2_bordering_lemma`, Lemma 2.1) over an arbitrary commutative ring `R` and the **Gram Minor / Matrix Determinant Lemma** (`gram_minor_formula`, Lemma 2.2) over an arbitrary field `K`.
+- **[`lean/SunDeterminants/Conjecture41.lean`](lean/SunDeterminants/Conjecture41.lean)**: Defines the real Legendre-symbol matrices using Mathlib's `legendreSym`, proves the matrix-level determinant reduction (`sunMat_minusOne_det_reduction`), and proves all four cases of **Conjecture 4.1(i)–(ii)** (`conjecture_4_1_i_mod1`, `conjecture_4_1_i_mod3`, `conjecture_4_1_ii_mod1`, `conjecture_4_1_ii_mod3`) parameterized explicitly by Chapman's (2004) evaluations.
+- **[`lean/SunDeterminants/ResidueEngine.lean`](lean/SunDeterminants/ResidueEngine.lean)**:
+  - *(unconditional)* Proves `np_is_pos_int`: $n_p = \frac{p(p-1)}{4}b_p - \frac{p-3}{2}a_p - 1 \in \mathbb{Z}_{>0}$ for every prime $p \ge 5$, $p \equiv 1 \pmod 4$.
+  - Formalizes all determinant and Gram-matrix proofs for **Conjectures 3.5(i), 3.6(i), 4.2, 4.3, 4.4 (+ $p \equiv 1 \pmod 4$ companion), 4.5, and 4.6 (+ full 4-variable $p \equiv 1 \pmod 4$ extension)**, taking classical analytic inputs (Chapman 2004, Dirichlet's class number formula for $f_Q(1)$, and cyclotomic residue sums $R_k$) as explicit theorem hypotheses rather than global axioms.
+
+See [`lean/README.md`](lean/README.md) for the complete theorem-to-paper map.
+
+---
+
 ## Repository Layout
 
 ```text
 .
 ├── paper/
 │   └── sun_legendre_determinants.tex   # Full LaTeX manuscript (amsart)
+├── lean/
+│   ├── lakefile.toml                   # Lean 4 + Mathlib4 v4.36.0 project
+│   ├── lean-toolchain                  # leanprover/lean4:v4.36.0
+│   ├── README.md                       # Formalization scope & theorem map
+│   ├── SunDeterminants.lean            # Root module
+│   └── SunDeterminants/
+│       ├── Bordering.lean              # Lemma 2.1 & Lemma 2.2 (unconditional)
+│       ├── Conjecture41.lean           # Conjecture 4.1(i)–(ii) via Mathlib legendreSym
+│       └── ResidueEngine.lean          # Conjectures 3.5(i), 3.6(i), 4.2–4.6 & unconditional n_p ∈ Z_{>0}
 ├── docs/
 │   └── index.html                      # Readable self-contained HTML page (GitHub Pages)
 ├── scripts/
 │   ├── verify_symbolic.py              # Exact symbolic prover over Q[p,G,chi2,ap,bp,eta,x,y,z,w]
 │   └── verify_numerical.py             # Independent exact Bareiss determinant check (5 <= p <= 53)
-├── .github/workflows/verify.yml        # Automated CI verification
+├── .github/workflows/verify.yml        # Automated CI verification (Python + Lean 4)
 ├── LICENSE
 └── README.md
 ```
 
 ## Reproduce Verification
+
+### 1. Lean 4 Formal Verification (`leanprover/lean4:v4.36.0`)
+
+```bash
+cd lean
+lake exe cache get
+lake build SunDeterminants
+```
+
+### 2. Python Exact Symbolic & Numerical Verification
 
 Requires Python 3.8+ (standard library only, no third-party dependencies):
 
@@ -90,4 +124,4 @@ cd paper && pdflatex sun_legendre_determinants.tex && pdflatex sun_legendre_dete
   1. 补全了猜想 **4.4** 在 $p\equiv 1\pmod 4$ 下的显式公式；
   2. 将猜想 **4.6**（$p\equiv 1\pmod 4$）推广至完整四变量 $(x,y,z,w)$，并首次给出孙智伟所猜想的正整数 $n_p$ 的显式闭式 $n_p = \frac{p(p-1)}{4}b_p - \frac{p-3}{2}a_p - 1$ 及其整数性与正性证明。
 
-所有中间代数恒等式均由 `scripts/verify_symbolic.py`（纯标准库精确多元多项式引擎）完成无误差符号验证，并由 `scripts/verify_numerical.py` 对 $5\le p\le 53$ 的所有素数做独立精确有理数行列式核验。在线可读网页见 `docs/index.html`。
+所有核心矩阵引理、$n_p \in \mathbb{Z}_{>0}$ 的整性与正性证明、以及全部 8 条猜想与 2 项推广的代数/Gram 行列式推导均已在 **`lean/` 目录中通过 Lean 4 + Mathlib4（`v4.36.0`）零 `sorry`、零全局公理形式化验证**；同时配有 `scripts/verify_symbolic.py`（纯标准库精确多元多项式引擎）与 `scripts/verify_numerical.py`（$5\le p\le 53$ 精确有理数行列式核验）。在线可读网页见 `docs/index.html`。
